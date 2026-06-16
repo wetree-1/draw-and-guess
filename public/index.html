@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 你画我猜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div id="loginScreen" class="screen">
+        <div class="login-box">
+            <h1>🎨 你画我猜</h1>
+            <input type="text" id="nicknameInput" placeholder="输入你的昵称" maxlength="8">
+            <div class="login-buttons">
+                <button id="createRoomBtn" class="btn primary">创建房间</button>
+                <button id="joinRoomBtn" class="btn secondary">加入房间</button>
+            </div>
+            <div id="joinArea" class="hidden">
+                <input type="text" id="roomCodeInput" placeholder="输入房间号" maxlength="6">
+                <button id="confirmJoinBtn" class="btn primary">加入</button>
+            </div>
+            <p id="loginError" class="error hidden"></p>
+        </div>
+    </div>
+
+    <!-- 等待房间界面 -->
+    <div id="lobbyScreen" class="screen hidden">
+        <div class="lobby">
+            <h2>房间 <span id="roomCodeDisplay"></span></h2>
+            <p class="share-tip">把房间号发给朋友</p>
+            <div class="player-list" id="playerList"></div>
+            <div class="lobby-controls">
+                <button id="startGameBtn" class="btn primary hidden">开始游戏</button>
+                <button id="leaveRoomBtn" class="btn secondary">离开</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="game-header">
+            <div class="game-info">
+                <span id="roundInfo">第 1 / 5 轮</span>
+                <span id="timerDisplay">⏱ 60</span>
+            </div>
+            <div class="scores" id="scoreboard"></div>
+        </div>
+
+        <div class="game-body">
+            <div class="draw-area">
+                <div id="wordDisplay" class="word-box hidden">
+                    你的词：<span id="currentWord"></span>
+                </div>
+                <div id="guessingHint" class="word-box hidden">
+                    对方正在画... 猜猜是什么！
+                </div>
+                <canvas id="drawCanvas" width="600" height="450"></canvas>
+                <div class="toolbar">
+                    <div class="colors" id="colorPalette">
+                        <button class="color-btn active" style="background:#000" data-color="#000"></button>
+                        <button class="color-btn" style="background:#f44336" data-color="#f44336"></button>
+                        <button class="color-btn" style="background:#ff9800" data-color="#ff9800"></button>
+                        <button class="color-btn" style="background:#ffeb3b" data-color="#ffeb3b"></button>
+                        <button class="color-btn" style="background:#4caf50" data-color="#4caf50"></button>
+                        <button class="color-btn" style="background:#2196f3" data-color="#2196f3"></button>
+                        <button class="color-btn" style="background:#9c27b0" data-color="#9c27b0"></button>
+                        <button class="color-btn" style="background:#795548" data-color="#795548"></button>
+                        <button class="color-btn" style="background:#fff" data-color="#fff"></button>
+                    </div>
+                    <div class="tools">
+                        <label>粗细：<input type="range" id="brushSize" min="1" max="20" value="4"></label>
+                        <button id="clearCanvasBtn" class="btn small">清空</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-box">
+                    <input type="text" id="chatInput" placeholder="输入答案..." disabled>
+                    <button id="sendGuessBtn" disabled>猜</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果界面 -->
+    <div id="resultScreen" class="screen hidden">
+        <div class="result-box">
+            <h1>🏆 游戏结束</h1>
+            <div id="finalScores"></div>
+            <button id="backToLobbyBtn" class="btn primary">返回房间</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
